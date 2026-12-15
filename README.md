@@ -31,7 +31,9 @@ thermochemical-labeling-spc/
 ## Quick Start (Synthetic Demo)
 
 ```bash
-python src/synthetic_telemetry.py ```
+python src/synthetic_telemetry.py
+```
+You can also inspect data/sample_synthetic.csv directly or import compute_spc_summary and classify_observation from src/spc_metrics.py.
 
 ## Scope, Limitations & Privacy Notice
 - **Demonstrative Scope:** This repository provides a methodological and prototypal reference; it is not intended as a production safety or furnace-control system.
