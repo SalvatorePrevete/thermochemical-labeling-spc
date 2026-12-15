@@ -1,15 +1,28 @@
 # Automated Phase Labeling and Statistical Process Control for Thermochemical Heat Treatment
 
-Repository based on a master's thesis project focusing on automated time-series phase labeling using Large Language Models (LLMs), Statistical Process Control (SPC) metrics, and alarm classification for thermochemical heat-treatment telemetry (carburizing, quenching, and tempering stages).
+Demonstrative repository based on a master's thesis project on automated time-series phase labeling using Large Language Models (LLMs), Statistical Process Control (SPC) metrics, and alarm classification for thermochemical heat-treatment telemetry (*carburizing*, *quenching*, and *tempering* stages).
 
-## Methodology Overview
+## Key Components
 
-- **Domain-Informed Data Labeling:** Hybrid/additive prompting strategies incorporating metallurgical and process logic (such as phase transitions, temperature thresholds, and controlled atmosphere conditions) to structure time-series telemetry without relying solely on manual labeling.
-- **SPC & Alarm Taxonomy:** Combining descriptive and control metrics ($\mu$, $\sigma$ computed with $N-1$, historical min/max bounds, and control limits) with multi-variable logical checks to separate:
-  - **Statistical Drift:** Long-term instability across control limits.
-  - **Critical Threshold:** Instantaneous hardware/process limit violations.
-  - **Multivariate Incongruence:** Simultaneous mismatch among coupled physical/chemical variables.
+- **Domain-Informed Phase Labeling:** Hybrid/additive prompting combining metallurgical and thermal-process rules (e.g., austenitic $\gamma$ stability range, interstitial carbon diffusion via controlled `%CO` atmosphere, thermal ramps/plateaus, and cooling transitions) to segment time-series data.
+- **SPC & Alarm Taxonomy:** Descriptive and control statistics—sample mean ($\mu$), sample standard deviation ($\sigma$ with $N-1$ degrees of freedom), historical min/max, and control limits ($\mu \pm 3\sigma$)—paired with multi-variable checks to distinguish:
+  - **Statistical Drift (`statistical_drift`):** Process shift or instability across control limits.
+  - **Critical Threshold (`critical_threshold`):** Violation of absolute safety or hardware/process bounds.
+  - **Multivariate Incongruence (`multivariate_incongruence`):** Simultaneous mismatch between coupled physical/chemical variables (for instance, high temperature in the carburizing range with anomalous `%CO` levels).
 
-## Privacy & Data Disclaimer
+## Repository Structure
 
-All sample datasets, scripts, and reference artifacts in this repository use **synthetic or demonstrative data** with no real industrial logs, proprietary plant identifiers, or personal/academic attribution details.
+```text
+thermochemical-labeling-spc/
+├── .gitignore
+├── README.md
+├── docs/
+│   └── methodology_overview.md
+├── prompts/
+│   ├── hybrid_labeling_prompt.md
+│   └── alarm_classification.md
+├── src/
+│   ├── spc_metrics.py
+│   └── synthetic_telemetry.py
+└── data/
+    └── sample_synthetic.csv
