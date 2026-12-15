@@ -1,6 +1,6 @@
 # Automated Phase Labeling and Statistical Process Control for Thermochemical Heat Treatment
 
-Demonstrative repository based on a master's thesis project on automated time-series phase labeling using Large Language Models (LLMs), Statistical Process Control (SPC) metrics, and alarm classification for thermochemical heat-treatment telemetry (*carburizing*, *quenching*, and *tempering* stages).
+Demonstrative repository based on a tiennal's thesis project on automated time-series phase labeling using Large Language Models (LLMs), Statistical Process Control (SPC) metrics, and alarm classification for thermochemical heat-treatment telemetry (*carburizing*, *quenching*, and *tempering* stages).
 
 ## Key Components
 
