@@ -26,12 +26,14 @@ thermochemical-labeling-spc/
 │   └── synthetic_telemetry.py
 └── data/
     └── sample_synthetic.csv
+```
 
 ## Quick Start (Synthetic Demo)
 
 ```bash
-python src/synthetic_telemetry.py
-## Scope, Limitations & Privacy Notice
-- Demonstrative Scope: This repository provides a methodological and prototypal reference; it is not intended as a production safety or furnace-control system.
+python src/synthetic_telemetry.py ```
 
-- Synthetic Data Only: All datasets, examples, and scripts rely exclusively on synthetic or demonstrative artifacts. No real industrial logs, company or plant identifiers, credentials, or personal/academic attribution details are included.
+## Scope, Limitations & Privacy Notice
+- **Demonstrative Scope:** This repository provides a methodological and prototypal reference; it is not intended as a production safety or furnace-control system.
+
+- **Synthetic Data Only:** All datasets, examples, and scripts rely exclusively on synthetic or demonstrative artifacts. No real industrial logs, company or plant identifiers, credentials, or personal/academic attribution details are included.
