@@ -1,41 +1,18 @@
-# Automated Phase Labeling and Statistical Process Control for Thermochemical Heat Treatment
+# Data Labeling Automatico con LLM e SPC per Processi Termochimici
 
-Demonstrative repository based on a tiennal's thesis project on automated time-series phase labeling using Large Language Models (LLMs), Statistical Process Control (SPC) metrics, and alarm classification for thermochemical heat-treatment telemetry (*carburizing*, *quenching*, and *tempering* stages).
+## Panoramica
+Questo repository accompagna il lavoro di tesi in Ingegneria Informatica, Biomedica e delle Telecomunicazioni (Università degli Studi di Napoli 'Parthenope') e analizza l'impiego dei **Large Language Models (LLM)** per automatizzare il data labeling di serie temporali grezze in processi industriali a fasi in ambito **Industria 4.0**.
 
-## Key Components
+La metodologia è validata sul caso di studio industriale del **processo di cementazione della Linea COFI**, nel rispetto dei vincoli normativi **SAE AMS 2750G**. I dati etichettati vengono utilizzati per calcolare i limiti del **Controllo Statistico di Processo (SPC)** da integrare nei sistemi **SCADA/PLC** per la diagnostica predittiva di anomalie e guasti.
 
-- **Domain-Informed Phase Labeling:** Hybrid/additive prompting combining metallurgical and thermal-process rules (e.g., austenitic $\gamma$ stability range, interstitial carbon diffusion via controlled `%CO` atmosphere, thermal ramps/plateaus, and cooling transitions) to segment time-series data.
-- **SPC & Alarm Taxonomy:** Descriptive and control statistics—sample mean ($\mu$), sample standard deviation ($\sigma$ with $N-1$ degrees of freedom), historical min/max, and control limits ($\mu \pm 3\sigma$)—paired with multi-variable checks to distinguish:
-  - **Statistical Drift (`statistical_drift`):** Process shift or instability across control limits.
-  - **Critical Threshold (`critical_threshold`):** Violation of absolute safety or hardware/process bounds.
-  - **Multivariate Incongruence (`multivariate_incongruence`):** Simultaneous mismatch between coupled physical/chemical variables (for instance, high temperature in the carburizing range with anomalous `%CO` levels).
- 
-## Repository Structure
+## Metodologia e Architettura
+1. **Ingegneria dei Dati:** pipeline di pre-elaborazione sulle telemetrie per mitigare anomalie strumentali (*dropout* e *derive dello zero*) e selezione delle variabili fisiche più significative.
+2. **Data Labeling con LLM (Prompt Engineering + RAG):** strategia incrementale di ottimizzazione dei prompt integrata con una base di conoscenza **Retrieval-Augmented Generation (RAG)** (manuali tecnici e vincoli di dominio) e supervisione **human-in-the-loop** per segmentare le fasi del trattamento (*preriscaldo, cementazione, tempra, rinvenimento*).
+3. **Controllo Statistico di Processo (SPC):** rimozione degli eventi anomali storici, estrazione della baseline operativa nominale e calcolo automatico dei limiti **UCL/LCL** per allarmi multivariati specifici per fase.
+4. **Evoluzione verso Multi-Agent System (MAS):** proposta architetturale in cui più LLM cooperano per interpretare gli allarmi SCADA e generare procedure di ripristino a supporto degli operatori, mantenendo la validazione finale dell'ingegnere.
 
-```text
-thermochemical-labeling-spc/
-├── .gitignore
-├── README.md
-├── docs/
-│   └── methodology_overview.md
-├── prompts/
-│   ├── hybrid_labeling_prompt.md
-│   └── alarm_classification.md
-├── src/
-│   ├── spc_metrics.py
-│   └── synthetic_telemetry.py
-└── data/
-    └── sample_synthetic.csv
-```
-
-## Quick Start (Synthetic Demo)
-
-```bash
-python src/synthetic_telemetry.py
-```
-You can also inspect data/sample_synthetic.csv directly or import compute_spc_summary and classify_observation from src/spc_metrics.py.
-
-## Scope, Limitations & Privacy Notice
-- **Demonstrative Scope:** This repository provides a methodological and prototypal reference; it is not intended as a production safety or furnace-control system.
-
-- **Synthetic Data Only:** All datasets, examples, and scripts rely exclusively on synthetic or demonstrative artifacts. No real industrial logs, company or plant identifiers, credentials, or personal/academic attribution details are included.
+## Struttura della Tesi
+* **Capitolo 1:** Fondamenti di Industria 4.0, LLM, Prompt Engineering per il data labeling e paradigmi RAG su serie temporali.
+* **Capitolo 2:** Dominio industriale di riferimento, fisica della cementazione (Linea COFI), architettura SCADA/PLC e criticità di sensoristica.
+* **Capitolo 3:** Metodologia di ricerca, pipeline di pre-elaborazione e strategia additiva di ottimizzazione dei prompt.
+* **Capitolo 4:** Risultati sperimentali sui lotti storici, definizione delle regole SPC e transizione architetturale verso sistemi multi-agente.
